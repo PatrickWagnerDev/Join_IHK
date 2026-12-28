@@ -63,7 +63,8 @@
 
 .priority-options {
   display: flex;
-  gap: clamp(var(--spacing-4), 4cqi, var(--spacing-16));
+  gap: var(--spacing-8);
+  justify-content: center;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -72,6 +73,13 @@
 .priority-item {
   flex: 1;
   min-width: 0;
+  max-width: 8.5rem;
+}
+
+@container (min-width: 27.25rem) {
+  .priority-options {
+    gap: var(--spacing-16);
+  }
 }
 
 .priority-button {
@@ -225,10 +233,6 @@
 
   .group-label {
     font-size: var(--font-size-xs);
-  }
-
-  .priority-options {
-    gap: var(--spacing-8);
   }
 
   .priority-button {
