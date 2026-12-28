@@ -47,6 +47,7 @@ export class AddTask {
   /**
    * Saves the new task and opens the board, or shows an error if saving fails.
    * @param newTask - Values of the task form.
+   * @returns Promise that resolves when the task is saved.
    */
   async saveTask(newTask: NewTaskData): Promise<void> {
     const IS_SAVED = await this.saver.runSave(() => this.tasksService.createTask(newTask));

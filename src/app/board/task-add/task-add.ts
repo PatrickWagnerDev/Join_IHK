@@ -24,6 +24,7 @@ export class TaskAdd extends Dialog {
   /**
    * Saves the new task and closes the overlay, or shows an error if saving fails.
    * @param newTask - Values of the task form, including the preset status.
+   * @returns Promise that resolves when the task is saved.
    */
   async saveTask(newTask: NewTaskData): Promise<void> {
     const IS_SAVED = await this.saver.runSave(() => this.tasksService.createTask(newTask));

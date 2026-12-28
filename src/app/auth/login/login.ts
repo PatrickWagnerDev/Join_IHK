@@ -24,6 +24,7 @@ export class Login {
   /**
    * Validates the form, logs the user in and opens the summary.
    * @param submitEvent - Submit event of the form.
+   * @returns Promise that resolves when the login and the navigation are finished.
    */
   async logIn(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();
@@ -31,7 +32,10 @@ export class Login {
     if (IS_LOGGED_IN) await this.router.navigate(['/'], { info: SPLASH_INFO });
   }
 
-  /** Logs in as guest and opens the summary. */
+  /**
+   * Logs in as guest and opens the summary.
+   * @returns Promise that resolves when the guest login and the navigation are finished.
+   */
   async logInAsGuest(): Promise<void> {
     this.isStartingGuest.set(true);
     await this.authService.signInAsGuest();

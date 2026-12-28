@@ -29,6 +29,7 @@ export class ContactForm extends Dialog {
   /**
    * Validates and saves the contact, then closes the form.
    * @param submitEvent - Submit event of the form.
+   * @returns Promise that resolves when the contact is saved.
    */
   async saveContact(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();

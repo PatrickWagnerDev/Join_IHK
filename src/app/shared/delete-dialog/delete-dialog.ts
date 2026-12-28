@@ -18,7 +18,10 @@ export class DeleteDialog extends Dialog {
   readonly isDeleting = signal(false);
   readonly hasError = signal(false);
 
-  /** Deletes the item and closes the dialog, or shows an error if deleting fails. */
+  /**
+   * Deletes the item and closes the dialog, or shows an error if deleting fails.
+   * @returns Promise that resolves when the deletion is finished.
+   */
   async confirmDelete(): Promise<void> {
     this.isDeleting.set(true);
     const IS_DELETED = await this.deleteItem()();

@@ -24,6 +24,7 @@ export class ImageViewer {
    * @param list - Element that contains the thumbnail images.
    * @param attachments - Images in the same order as the thumbnails.
    * @param index - Index of the image to show first.
+   * @returns Promise that resolves when the viewer is open.
    */
   async open(list: HTMLElement, attachments: AttachmentData[], index: number): Promise<void> {
     if (this.isOpen()) return;

@@ -60,6 +60,7 @@ export class TaskForm implements OnInit {
   /**
    * Validates the form and emits the new task values.
    * @param submitEvent - Submit event of the form.
+   * @returns Promise that resolves when the form is validated.
    */
   async submitTask(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();

@@ -162,6 +162,7 @@ export class Board {
   /**
    * Saves the new column and position of a dropped task.
    * @param dropEvent - Drop event of the target column.
+   * @returns Promise that resolves when the move is saved.
    */
   protected async moveTask(dropEvent: CdkDragDrop<TaskStatus, TaskStatus, TaskData>): Promise<void> {
     const MOVED_TASK = dropEvent.item.data;
@@ -179,6 +180,7 @@ export class Board {
    * Moves a task to the end of another column and shows a toast when saving fails.
    * @param taskId - Id of the task.
    * @param newStatus - Status of the target column.
+   * @returns Promise that resolves when the move is saved.
    */
   protected async moveTaskTo(taskId: number, newStatus: TaskStatus): Promise<void> {
     const IS_SAVED = await this.tasksService.moveToColumnEnd(taskId, newStatus);

@@ -84,7 +84,10 @@ export class Auth {
     this.currentUser.set(GUEST_USER);
   }
 
-  /** Logs the current user or guest out and clears the user. */
+  /**
+   * Logs the current user or guest out and clears the user.
+   * @returns Promise that resolves when the user is logged out.
+   */
   async signOut(): Promise<void> {
     await this.database.auth.signOut({ scope: 'local' });
     this.guest.endSession();

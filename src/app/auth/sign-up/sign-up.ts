@@ -26,6 +26,7 @@ export class SignUp {
   /**
    * Validates the form, creates the account and opens the login with a toast.
    * @param submitEvent - Submit event of the form.
+   * @returns Promise that resolves when the registration is finished.
    */
   async registerUser(submitEvent: Event): Promise<void> {
     submitEvent.preventDefault();

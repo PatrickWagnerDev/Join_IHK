@@ -36,6 +36,7 @@ export class TaskEdit extends Dialog implements OnInit {
   /**
    * Saves the changed task and closes the dialog, or shows an error if saving fails.
    * @param changedFields - Values of the task form.
+   * @returns Promise that resolves when the task is saved.
    */
   async saveTask(changedFields: NewTaskData): Promise<void> {
     const { id: TASK_ID, position: TASK_POSITION } = this.taskToEdit();

@@ -52,7 +52,10 @@ export class SubtaskRow {
     this.cancelEdit();
   }
 
-  /** Saves the new title, an empty title deletes the subtask. */
+  /**
+   * Saves the new title, an empty title deletes the subtask.
+   * @returns Promise that resolves when the change is saved.
+   */
   async saveEdit(): Promise<void> {
     const CHANGED_TITLE = this.editTitle().trim();
     if (!CHANGED_TITLE) return this.deleteSubtask();
@@ -62,7 +65,10 @@ export class SubtaskRow {
     if (IS_SAVED) this.cancelEdit();
   }
 
-  /** Deletes the subtask. */
+  /**
+   * Deletes the subtask.
+   * @returns Promise that resolves when the subtask is deleted.
+   */
   async deleteSubtask(): Promise<void> {
     await this.applyChange(
       () => this.tasksService.deleteSubtask(this.subtask().id), 'Subtask successfully deleted');

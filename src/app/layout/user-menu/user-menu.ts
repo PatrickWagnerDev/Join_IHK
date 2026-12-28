@@ -31,7 +31,10 @@ export class UserMenu extends Dropdown {
     this.avatarButton().nativeElement.focus();
   }
 
-  /** Logs out, opens the login page and removes the loaded data from memory. */
+  /**
+   * Logs out, opens the login page and removes the loaded data from memory.
+   * @returns Promise that resolves when the logout and the navigation are finished.
+   */
   protected async logOut(): Promise<void> {
     this.closeList();
     await this.auth.signOut();

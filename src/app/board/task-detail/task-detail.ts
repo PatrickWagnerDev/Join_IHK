@@ -62,6 +62,7 @@ export class TaskDetail extends Dialog implements OnInit {
    * Saves the new done state of a subtask and resets the checkbox if saving fails.
    * @param subtask - Clicked subtask.
    * @param subtaskCheckbox - Checkbox of the subtask.
+   * @returns Promise that resolves when the done state is saved.
    */
   async toggleSubtask(subtask: SubtaskData, subtaskCheckbox: HTMLInputElement): Promise<void> {
     if (this.isSaving()) {
