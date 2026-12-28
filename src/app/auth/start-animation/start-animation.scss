@@ -1,9 +1,9 @@
 @use 'sass:math';
 @use '../../../styles/breakpoints' as *;
 
-$fade-in-duration: 175ms;
-$hold-duration: 150ms;
-$move-duration: 200ms;
+$fade-in-duration: 210ms;
+$hold-duration: 180ms;
+$move-duration: 240ms;
 $total-duration: $fade-in-duration + $hold-duration + $move-duration;
 $fade-in-end: math.percentage(math.div($fade-in-duration, $total-duration));
 $move-start: math.percentage(math.div($fade-in-duration + $hold-duration, $total-duration));
