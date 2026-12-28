@@ -35,7 +35,7 @@ export const TASK_ERROR_MESSAGES: Record<string, string> = {
  * @param errorKind - Key of the error message.
  * @returns The validation error.
  */
-export function createTaskError(errorKind: string): ValidationError {
+function createTaskError(errorKind: string): ValidationError {
   return { kind: errorKind, message: TASK_ERROR_MESSAGES[errorKind] };
 }
 

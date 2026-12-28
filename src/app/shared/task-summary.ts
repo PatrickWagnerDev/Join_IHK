@@ -1,6 +1,6 @@
 import { createStatusRecord, TaskData, TaskStatus } from '../models/task-data';
 
-export interface TaskSummary {
+interface TaskSummary {
   taskCount: number;
   statusCounts: Record<TaskStatus, number>;
   urgentCount: number;

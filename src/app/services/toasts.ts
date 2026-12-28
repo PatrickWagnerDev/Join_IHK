@@ -3,7 +3,7 @@ import { Service, signal } from '@angular/core';
 const TOAST_DURATION = 2000;
 const ERROR_TOAST_DURATION = 4000;
 
-export interface ErrorToastData {
+interface ErrorToastData {
   title: string;
   detail: string;
 }
