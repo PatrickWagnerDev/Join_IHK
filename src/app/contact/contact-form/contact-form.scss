@@ -118,6 +118,22 @@
   display: none;
 }
 
+@media (min-width: calc(#{$global-mobile-breakpoint} + 0.0625rem)) {
+  .primary-button {
+    height: 3.5625rem;
+    padding-block: 0;
+  }
+
+  .secondary-button {
+    height: 3.5rem;
+    padding-block: 0;
+
+    &:hover:not(:disabled) {
+      padding-block: 0;
+    }
+  }
+}
+
 @media (max-width: $global-mobile-breakpoint) {
   .contact-form {
     flex-direction: column;
@@ -175,7 +191,7 @@
   .secondary-button {
     padding: 1.125rem var(--spacing-10);
 
-    &:hover {
+    &:hover:not(:disabled) {
       padding: calc(1.125rem - 1px) calc(var(--spacing-10) - 1px);
     }
   }

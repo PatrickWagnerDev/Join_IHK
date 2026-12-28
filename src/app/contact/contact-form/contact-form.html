@@ -16,9 +16,9 @@
     </figure>
   }
   <form class="contact-fields" novalidate (submit)="saveContact($event)">
-    <app-form-field [fieldTree]="contactForm.name" placeholderText="Name" iconSource="assets/icons/contact-person.svg" />
-    <app-form-field [fieldTree]="contactForm.email" placeholderText="Email" inputType="email" iconSource="assets/icons/contact-mail.svg" [lowerCaseValue]="true" />
-    <app-form-field [fieldTree]="contactForm.phone" placeholderText="Phone" inputType="tel" iconSource="assets/icons/contact-call.svg" />
+    <app-form-field [fieldTree]="contactForm.name" placeholderText="Name" iconSource="assets/icons/contact-person.svg" [showCounter]="true" />
+    <app-form-field [fieldTree]="contactForm.email" placeholderText="Email" inputType="email" iconSource="assets/icons/contact-mail.svg" [lowerCaseValue]="true" [showCounter]="true" />
+    <app-form-field [fieldTree]="contactForm.phone" placeholderText="Phone" inputType="tel" iconSource="assets/icons/contact-call.svg" [showCounter]="true" />
     <p class="submit-error">{{ contactForm().errors()[0]?.message }}</p>
     <footer class="form-actions">
       @if (isEditMode()) {
