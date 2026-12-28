@@ -120,12 +120,12 @@
 
 @media (min-width: calc(#{$global-mobile-breakpoint} + 0.0625rem)) {
   .primary-button {
-    height: 3.5625rem;
+    height: 3.3125rem;
     padding-block: 0;
   }
 
   .secondary-button {
-    height: 3.5rem;
+    height: 3.25rem;
     padding-block: 0;
 
     &:hover:not(:disabled) {
