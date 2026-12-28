@@ -121,8 +121,7 @@ app-form-field {
 
 @media (max-width: $global-mobile-breakpoint) {
   .sign-up-page {
-    justify-content: flex-start;
-    padding-top: 7rem;
+    padding-block: 7rem;
   }
 
   .sign-up-card {
