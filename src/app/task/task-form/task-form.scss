@@ -250,9 +250,3 @@
   }
 }
 
-@media (max-width: $global-small-breakpoint) {
-  .priority-options {
-    flex-direction: column;
-    gap: var(--spacing-8);
-  }
-}
