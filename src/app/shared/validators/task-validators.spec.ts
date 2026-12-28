@@ -22,7 +22,7 @@ const VALID_MODEL: TaskFormModel = {
  * @param isEditing - True to validate like the edit dialog.
  * @returns Kinds of the errors.
  */
-function getErrorKinds(field: 'title' | 'dueDate' | 'category', value: string, isEditing = false): string[] {
+function getErrorKinds(field: 'title' | 'description' | 'dueDate' | 'category', value: string, isEditing = false): string[] {
   const MODEL_SIGNAL = signal<TaskFormModel>({ ...VALID_MODEL, [field]: value });
   const TEST_FORM = TestBed.runInInjectionContext(() => form(MODEL_SIGNAL, (path) => taskSchema(path, () => isEditing)));
   return TEST_FORM[field]().errors().map((error) => error.kind);
@@ -57,6 +57,16 @@ describe('taskSchema', () => {
 
   it('rejects a date in the past', () => {
     expect(getErrorKinds('dueDate', shiftedDisplayDate(-1))).toEqual(['pastDate']);
+  });
+
+  it('accepts the longest allowed title and description', () => {
+    expect(getErrorKinds('title', 'a'.repeat(50))).toEqual([]);
+    expect(getErrorKinds('description', 'a'.repeat(300))).toEqual([]);
+  });
+
+  it('rejects a title and a description that are one character too long', () => {
+    expect(getErrorKinds('title', 'a'.repeat(51))).toEqual(['maxLength']);
+    expect(getErrorKinds('description', 'a'.repeat(301))).toEqual(['maxLength']);
   });
 
   it('accepts a date in the past while editing a task', () => {

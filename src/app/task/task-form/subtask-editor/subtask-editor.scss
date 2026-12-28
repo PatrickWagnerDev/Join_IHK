@@ -44,6 +44,20 @@
   }
 }
 
+.char-counter {
+  flex-shrink: 0;
+  color: var(--color-icon);
+  font-size: var(--font-size-xxs);
+  line-height: var(--line-height-default);
+}
+
+.subtask-error {
+  margin: 0;
+  color: var(--color-priority-urgent);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-default);
+}
+
 .action-icons {
   display: flex;
   flex-shrink: 0;

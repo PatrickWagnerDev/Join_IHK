@@ -36,6 +36,15 @@ describe('SubtaskRow', () => {
     expect(SUBTASK_ROW_COMPONENT.isEditing()).toBe(false);
   });
 
+  it('does not save a title that is longer than 40 characters', async () => {
+    const { SUBTASK_ROW_COMPONENT, RENAME_SPY } = createRow();
+    SUBTASK_ROW_COMPONENT.startEdit();
+    SUBTASK_ROW_COMPONENT.editTitle.set('a'.repeat(41));
+    await SUBTASK_ROW_COMPONENT.saveEdit();
+    expect(RENAME_SPY).not.toHaveBeenCalled();
+    expect(SUBTASK_ROW_COMPONENT.saveErrorText()).toBe('Subtask must not be longer than 40 characters');
+  });
+
   it('deletes the subtask if the title is empty', async () => {
     const { SUBTASK_ROW_COMPONENT, DELETE_SPY, RENAME_SPY } = createRow();
     SUBTASK_ROW_COMPONENT.startEdit();

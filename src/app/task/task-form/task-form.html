@@ -1,9 +1,10 @@
 <form class="task-form" [class.is-compact]="editedTask()" novalidate (submit)="submitTask($event)">
   <section class="form-columns">
     <fieldset class="form-column">
-      <app-form-field [fieldTree]="taskForm.title" labelText="Title" [isRequired]="true" placeholderText="Enter a title" />
+      <app-form-field [fieldTree]="taskForm.title" labelText="Title" [isRequired]="true" placeholderText="Enter a title"
+        [showCounter]="true" />
       <app-form-field [fieldTree]="taskForm.description" labelText="Description" placeholderText="Enter a Description"
-        [isMultiline]="true" />
+        [isMultiline]="true" [showCounter]="true" />
       <app-form-field [fieldTree]="taskForm.dueDate" labelText="Due date" [isRequired]="true" placeholderText="dd/mm/yyyy"
         [hasActionButton]="true">
         <button type="button" class="date-button" aria-label="Open calendar" (click)="openDatePicker(datePicker)">

@@ -4,6 +4,8 @@ import {
 import { SubtaskData } from '../../../models/subtask-data';
 import { Tasks } from '../../../services/tasks';
 import { Toasts } from '../../../services/toasts';
+import { FIELD_LIMITS } from '../../../shared/field-limits';
+import { TASK_ERROR_MESSAGES } from '../../../shared/validators/task-validators';
 
 @Component({
   host: { '[class.is-editing]': 'isEditing()' },
@@ -20,6 +22,7 @@ export class SubtaskRow {
   readonly isSaving = signal(false);
   readonly editTitle = signal('');
   readonly saveErrorText = signal('');
+  protected readonly subtaskLimit = FIELD_LIMITS.subtaskTitle;
   private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
   private readonly editButton = viewChild<ElementRef<HTMLButtonElement>>('editButton');
 
@@ -53,6 +56,7 @@ export class SubtaskRow {
   async saveEdit(): Promise<void> {
     const CHANGED_TITLE = this.editTitle().trim();
     if (!CHANGED_TITLE) return this.deleteSubtask();
+    if (CHANGED_TITLE.length > this.subtaskLimit) return this.saveErrorText.set(TASK_ERROR_MESSAGES['subtaskTooLong']);
     const IS_SAVED = await this.applyChange(
       () => this.tasksService.renameSubtask(this.subtask().id, CHANGED_TITLE), 'Subtask successfully updated');
     if (IS_SAVED) this.cancelEdit();

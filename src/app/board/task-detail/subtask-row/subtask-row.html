@@ -1,5 +1,5 @@
 @if (isEditing()) {
-  <input #editInput class="edit-input" type="text" [attr.aria-label]="'New title for ' + subtask().title"
+  <input #editInput class="edit-input" type="text" [attr.aria-label]="'New title for ' + subtask().title" [attr.maxlength]="subtaskLimit"
     [value]="editTitle()" (input)="editTitle.set(editInput.value)" (keydown.enter)="saveEdit()"
     (keydown.escape)="cancelEditOnEscape($event)" />
 } @else {

@@ -1,6 +1,7 @@
 import { afterNextRender, Component, ElementRef, effect, inject, Injector, model, signal, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { SubtaskDraft } from '../../../shared/validators/task-validators';
+import { FIELD_LIMITS } from '../../../shared/field-limits';
+import { SubtaskDraft, TASK_ERROR_MESSAGES } from '../../../shared/validators/task-validators';
 
 @Component({
   selector: 'app-subtask-editor',
@@ -12,6 +13,8 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
   readonly draftTitle = signal('');
   readonly editingIndex = signal<number | null>(null);
   readonly editTitle = signal('');
+  protected readonly subtaskLimit = FIELD_LIMITS.subtaskTitle;
+  protected readonly titleError = signal('');
   private readonly editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
   private readonly subtaskList = viewChild<ElementRef<HTMLUListElement>>('subtaskList');
   private readonly injector = inject(Injector);
@@ -24,10 +27,21 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
   /** Adds the typed subtask and clears the input. */
   addSubtask(): void {
     const NEW_TITLE = this.draftTitle().trim();
-    if (!NEW_TITLE) return;
+    if (!NEW_TITLE || !this.isTitleValid(NEW_TITLE)) return;
     this.value.update((subtasks) => [...subtasks, { title: NEW_TITLE, done: false }]);
     this.draftTitle.set('');
     afterNextRender(() => this.scrollListToEnd(), { injector: this.injector });
+  }
+
+  /**
+   * Checks the length of a subtask title and shows the error if it is too long.
+   * @param title - Trimmed title.
+   * @returns True if the title is not longer than the limit.
+   */
+  private isTitleValid(title: string): boolean {
+    const IS_VALID = title.length <= this.subtaskLimit;
+    this.titleError.set(IS_VALID ? '' : TASK_ERROR_MESSAGES['subtaskTooLong']);
+    return IS_VALID;
   }
 
   /** Scrolls the subtask list to its last entry. */
@@ -66,6 +80,7 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
 
   /** Clears the input and ends editing. */
   resetEditor(): void {
+    this.titleError.set('');
     this.draftTitle.set('');
     this.editingIndex.set(null);
   }
@@ -85,6 +100,7 @@ export class SubtaskEditor implements FormValueControl<SubtaskDraft[]> {
     if (EDIT_INDEX === null) return;
     const CHANGED_TITLE = this.editTitle().trim();
     if (!CHANGED_TITLE) return this.deleteSubtask(EDIT_INDEX);
+    if (!this.isTitleValid(CHANGED_TITLE)) return;
     this.value.update((subtasks) => subtasks.map((subtask, subtaskIndex) =>
       (subtaskIndex === EDIT_INDEX ? { ...subtask, title: CHANGED_TITLE } : subtask)));
     this.editingIndex.set(null);

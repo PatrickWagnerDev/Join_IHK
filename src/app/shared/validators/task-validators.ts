@@ -1,7 +1,8 @@
-import { SchemaPathTree, ValidationError, validate } from '@angular/forms/signals';
+import { SchemaPathTree, ValidationError, maxLength, validate } from '@angular/forms/signals';
 import { AttachmentData } from '../../models/attachment-data';
 import { TaskCategory, TaskPriority } from '../../models/task-data';
 import { getTodayIso, toIsoDate } from '../due-date';
+import { FIELD_LIMITS } from '../field-limits';
 
 export interface SubtaskDraft {
   title: string;
@@ -23,6 +24,9 @@ export const TASK_ERROR_MESSAGES: Record<string, string> = {
   requiredField: 'This field is required',
   invalidDate: 'Please enter a valid date (dd/mm/yyyy)',
   pastDate: 'Due date must not be in the past',
+  titleTooLong: `Title must not be longer than ${FIELD_LIMITS.taskTitle} characters`,
+  descriptionTooLong: `Description must not be longer than ${FIELD_LIMITS.taskDescription} characters`,
+  subtaskTooLong: `Subtask must not be longer than ${FIELD_LIMITS.subtaskTitle} characters`,
   saveFailed: 'Task could not be saved',
 };
 
@@ -63,6 +67,8 @@ function checkDueDate(value: string, isPastAllowed: boolean): ValidationError | 
  * @param isEditing - Tells whether an existing task is edited, which may keep a past due date.
  */
 export function taskSchema(path: SchemaPathTree<TaskFormModel>, isEditing: () => boolean = () => false): void {
+  maxLength(path.title, FIELD_LIMITS.taskTitle, { message: TASK_ERROR_MESSAGES['titleTooLong'] });
+  maxLength(path.description, FIELD_LIMITS.taskDescription, { message: TASK_ERROR_MESSAGES['descriptionTooLong'] });
   validate(path.title, ({ value }) => checkRequired(value()));
   validate(path.dueDate, ({ value }) => checkDueDate(value(), isEditing()));
   validate(path.category, ({ value }) => checkRequired(value()));

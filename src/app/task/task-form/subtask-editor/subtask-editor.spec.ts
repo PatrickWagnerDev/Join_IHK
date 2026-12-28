@@ -20,6 +20,30 @@ describe('SubtaskEditor', () => {
     expect(SUBTASK_EDITOR_COMPONENT.draftTitle()).toBe('');
   });
 
+  it('rejects a subtask that is longer than 40 characters and shows an error', () => {
+    const SUBTASK_EDITOR_COMPONENT = createEditor();
+    SUBTASK_EDITOR_COMPONENT.draftTitle.set('a'.repeat(41));
+    SUBTASK_EDITOR_COMPONENT.addSubtask();
+    expect(SUBTASK_EDITOR_COMPONENT.value()).toEqual([]);
+    expect(SUBTASK_EDITOR_COMPONENT['titleError']()).toBe('Subtask must not be longer than 40 characters');
+  });
+
+  it('accepts a subtask with exactly 40 characters', () => {
+    const SUBTASK_EDITOR_COMPONENT = createEditor();
+    SUBTASK_EDITOR_COMPONENT.draftTitle.set('a'.repeat(40));
+    SUBTASK_EDITOR_COMPONENT.addSubtask();
+    expect(SUBTASK_EDITOR_COMPONENT.value().length).toBe(1);
+    expect(SUBTASK_EDITOR_COMPONENT['titleError']()).toBe('');
+  });
+
+  it('sets the maxlength and shows the counter while typing', () => {
+    const EDITOR_FIXTURE = TestBed.createComponent(SubtaskEditor);
+    EDITOR_FIXTURE.componentInstance.draftTitle.set('abc');
+    EDITOR_FIXTURE.detectChanges();
+    expect(EDITOR_FIXTURE.nativeElement.querySelector('.subtask-input').getAttribute('maxlength')).toBe('40');
+    expect(EDITOR_FIXTURE.nativeElement.querySelector('.char-counter').textContent).toBe('3/40');
+  });
+
   it('ignores an empty subtask', () => {
     const SUBTASK_EDITOR_COMPONENT = createEditor();
     SUBTASK_EDITOR_COMPONENT.draftTitle.set('   ');
