@@ -47,5 +47,10 @@
     }
     <ng-content />
   </span>
-  <span [id]="errorId" class="error-message">{{ errorText() }}</span>
+  <span class="field-footer">
+    <span [id]="errorId" class="error-message">{{ errorText() }}</span>
+    @if (showCounter() && characterLimit()) {
+      <span class="char-counter" aria-hidden="true">{{ valueLength() }}/{{ characterLimit() }}</span>
+    }
+  </span>
 </label>

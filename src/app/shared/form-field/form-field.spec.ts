@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { form, required } from '@angular/forms/signals';
+import { form, maxLength, required } from '@angular/forms/signals';
 import { FormField } from './form-field';
 
 @Component({
@@ -21,6 +21,15 @@ function createField() {
   HOST_FIXTURE.detectChanges();
   const INPUT_ELEMENT: HTMLInputElement = HOST_FIXTURE.nativeElement.querySelector('input');
   return { HOST_FIXTURE, INPUT_ELEMENT };
+}
+
+@Component({
+  imports: [FormField],
+  template: `<app-form-field [fieldTree]="limitedForm.text" placeholderText="Text" [showCounter]="true" />`,
+})
+class LimitedHost {
+  readonly limitedModel = signal({ text: 'abc' });
+  readonly limitedForm = form(this.limitedModel, (path) => maxLength(path.text, 5));
 }
 
 @Component({
@@ -96,5 +105,19 @@ describe('FormField', () => {
   it('shows no toggle button on other field types', () => {
     const { HOST_FIXTURE } = createField();
     expect(HOST_FIXTURE.nativeElement.querySelector('.password-toggle')).toBeNull();
+  });
+
+  it('sets the maxlength and shows a counter of the typed characters', () => {
+    const LIMITED_FIXTURE = TestBed.createComponent(LimitedHost);
+    LIMITED_FIXTURE.detectChanges();
+    const LIMITED_ELEMENT: HTMLElement = LIMITED_FIXTURE.nativeElement;
+    expect(LIMITED_ELEMENT.querySelector('input')?.getAttribute('maxlength')).toBe('5');
+    expect(LIMITED_ELEMENT.querySelector('.char-counter')?.textContent).toBe('3/5');
+  });
+
+  it('shows no counter and no maxlength without a limit', () => {
+    const { HOST_FIXTURE } = createField();
+    expect(HOST_FIXTURE.nativeElement.querySelector('.char-counter')).toBeNull();
+    expect(HOST_FIXTURE.nativeElement.querySelector('input').hasAttribute('maxlength')).toBe(false);
   });
 });

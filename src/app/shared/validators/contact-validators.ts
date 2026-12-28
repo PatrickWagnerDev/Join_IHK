@@ -1,4 +1,5 @@
-import { SchemaPathTree, ValidationError, validate } from '@angular/forms/signals';
+import { SchemaPathTree, ValidationError, maxLength, validate } from '@angular/forms/signals';
+import { FIELD_LIMITS } from '../field-limits';
 
 export interface ContactFormModel {
   name: string;
@@ -19,6 +20,9 @@ export const ERROR_MESSAGES: Record<string, string> = {
   emailTaken: 'This email already exists',
   invalidPhone: 'Only digits, optionally starting with +',
   phoneTooShort: 'Please enter at least 3 digits',
+  nameTooLong: `Name must not be longer than ${FIELD_LIMITS.contactName} characters`,
+  emailTooLong: `Email must not be longer than ${FIELD_LIMITS.contactEmail} characters`,
+  phoneTooLong: `Phone must not be longer than ${FIELD_LIMITS.contactPhone} characters`,
   saveFailed: 'Contact could not be saved',
   passwordTooShort: 'Password must have at least 6 characters',
   passwordMismatch: 'Passwords do not match',
@@ -82,6 +86,9 @@ function checkPhone(trimmedValue: string): ValidationError | null {
  * @param path - Field tree of the form.
  */
 export function contactSchema(path: SchemaPathTree<ContactFormModel>): void {
+  maxLength(path.name, FIELD_LIMITS.contactName, { message: ERROR_MESSAGES['nameTooLong'] });
+  maxLength(path.email, FIELD_LIMITS.contactEmail, { message: ERROR_MESSAGES['emailTooLong'] });
+  maxLength(path.phone, FIELD_LIMITS.contactPhone, { message: ERROR_MESSAGES['phoneTooLong'] });
   validate(path.name, ({ value }) => checkRequired(value(), checkName));
   validate(path.email, ({ value }) => checkRequired(value(), checkEmail));
   validate(path.phone, ({ value }) => checkRequired(value(), checkPhone));

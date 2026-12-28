@@ -38,6 +38,11 @@ describe('signUpSchema', () => {
     expect(getErrorKinds('confirmedPassword', { password: 'abc1234' })).toEqual(['passwordMismatch']);
   });
 
+  it('rejects a name and an email that are longer than 40 characters', () => {
+    expect(getErrorKinds('name', { name: `Anton ${'a'.repeat(36)}` })).toEqual(['maxLength']);
+    expect(getErrorKinds('email', { email: `${'a'.repeat(26)}@join-demo.test` })).toEqual(['maxLength']);
+  });
+
   it('requires the accepted privacy policy', () => {
     expect(getErrorKinds('isPrivacyAccepted', { isPrivacyAccepted: false })).toEqual(['privacyRequired']);
   });

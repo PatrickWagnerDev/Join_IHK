@@ -1,5 +1,6 @@
-import { SchemaPathTree, ValidationError, validate } from '@angular/forms/signals';
-import { checkEmail, checkName, checkRequired, createError } from './contact-validators';
+import { SchemaPathTree, ValidationError, maxLength, validate } from '@angular/forms/signals';
+import { FIELD_LIMITS } from '../field-limits';
+import { ERROR_MESSAGES, checkEmail, checkName, checkRequired, createError } from './contact-validators';
 
 export interface SignUpModel {
   name: string;
@@ -37,6 +38,8 @@ function checkConfirmation(confirmedPassword: string, password: string): Validat
  * @param path - Schema path of the form.
  */
 export function signUpSchema(path: SchemaPathTree<SignUpModel>): void {
+  maxLength(path.name, FIELD_LIMITS.accountName, { message: ERROR_MESSAGES['nameTooLong'] });
+  maxLength(path.email, FIELD_LIMITS.accountEmail, { message: ERROR_MESSAGES['emailTooLong'] });
   validate(path.name, ({ value }) => checkRequired(value(), checkName));
   validate(path.email, ({ value }) => checkRequired(value(), checkEmail));
   validate(path.password, ({ value }) => checkPassword(value()));

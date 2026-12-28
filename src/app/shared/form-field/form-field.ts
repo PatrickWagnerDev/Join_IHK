@@ -20,6 +20,7 @@ export class FormField {
   isRequired = input(false);
   isMultiline = input(false);
   hasActionButton = input(false);
+  showCounter = input(false);
   isPasswordShown = signal(false);
   protected readonly errorId = `field-error-${++fieldCount}`;
 
@@ -46,6 +47,22 @@ export class FormField {
     if (!this.lowerCaseValue()) return;
     const FIELD_VALUE = this.fieldTree()().value;
     FIELD_VALUE.set(FIELD_VALUE().toLowerCase());
+  }
+
+  /**
+   * Reads the character limit that the form sets for the field.
+   * @returns The limit, or undefined if the field has none.
+   */
+  characterLimit(): number | undefined {
+    return this.fieldTree()().maxLength?.();
+  }
+
+  /**
+   * Counts the characters of the value for the counter.
+   * @returns The number of characters.
+   */
+  valueLength(): number {
+    return this.fieldTree()().value().length;
   }
 
   /**

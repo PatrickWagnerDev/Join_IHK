@@ -59,4 +59,16 @@ describe('contactSchema', () => {
   it.each(['abc', '+49 170', '++49170', '0170-123'])('rejects the phone number %s', (phone) => {
     expect(getErrorKinds('phone', phone)).toEqual(['invalidPhone']);
   });
+
+  it('accepts the longest allowed name, email and phone number', () => {
+    expect(getErrorKinds('name', `Anton ${'a'.repeat(34)}`)).toEqual([]);
+    expect(getErrorKinds('email', `${'a'.repeat(25)}@join-demo.test`)).toEqual([]);
+    expect(getErrorKinds('phone', '1'.repeat(20))).toEqual([]);
+  });
+
+  it('rejects a name, email and phone number that are one character too long', () => {
+    expect(getErrorKinds('name', `Anton ${'a'.repeat(35)}`)).toEqual(['maxLength']);
+    expect(getErrorKinds('email', `${'a'.repeat(26)}@join-demo.test`)).toEqual(['maxLength']);
+    expect(getErrorKinds('phone', '1'.repeat(21))).toEqual(['maxLength']);
+  });
 });

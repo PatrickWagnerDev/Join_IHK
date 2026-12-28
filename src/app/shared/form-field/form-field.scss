@@ -96,8 +96,23 @@
   }
 }
 
+.field-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
 .error-message {
   @include error-text;
+}
+
+.char-counter {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-icon);
+  font-size: var(--font-size-xxs);
+  line-height: var(--line-height-default);
 }
 
 @media (max-width: $global-mobile-breakpoint) {
