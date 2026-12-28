@@ -40,8 +40,10 @@ export class CategorySelect extends Dropdown implements FormValueControl<TaskCat
     return this.invalid() && this.touched();
   }
 
-  /** Marks the field as touched. */
-  protected handleClosed(): void {
+  /** Closes the open list and marks the field as touched. */
+  override closeList(): void {
+    if (!this.isOpen()) return;
+    super.closeList();
     this.touch.emit();
   }
 

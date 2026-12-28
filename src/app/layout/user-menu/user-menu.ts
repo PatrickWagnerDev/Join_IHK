@@ -21,9 +21,6 @@ export class UserMenu extends Dropdown {
   private readonly avatarButton = viewChild.required<ElementRef<HTMLButtonElement>>('avatarButton');
   protected readonly initials = computed(() => getContactInitials(this.auth.currentUser()?.name ?? '') || 'G');
 
-  /** Does nothing, because the menu has no state to reset. */
-  protected handleClosed(): void {}
-
   /**
    * Closes the menu with the escape key and moves the focus back to the avatar.
    * @param keyEvent - Escape key event of the menu.

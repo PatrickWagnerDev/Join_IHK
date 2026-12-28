@@ -24,20 +24,18 @@ export class MoveMenu extends Dropdown {
   protected readonly targetStatuses = computed(() =>
     TASK_STATUSES.filter((status) => status !== this.currentStatus()));
 
+  /**
+   * Closes the menu on a click outside of it.
+   * @param clickEvent - Click event of the document.
+   */
+  private readonly handleDocumentClick = (clickEvent: MouseEvent): void => this.closeOnOutsideClick(clickEvent);
+
   /** Listens in the capture phase, so clicks stopped by other menus still arrive. */
   constructor() {
     super();
-    /**
-     * Closes the menu on a click outside of it.
-     * @param clickEvent - Click event of the document.
-     */
-    const CLICK_HANDLER = (clickEvent: MouseEvent) => this.closeOnOutsideClick(clickEvent);
-    document.addEventListener('click', CLICK_HANDLER, true);
-    inject(DestroyRef).onDestroy(() => document.removeEventListener('click', CLICK_HANDLER, true));
+    document.addEventListener('click', this.handleDocumentClick, true);
+    inject(DestroyRef).onDestroy(() => document.removeEventListener('click', this.handleDocumentClick, true));
   }
-
-  /** Does nothing, because the menu has no state to reset. */
-  protected handleClosed(): void {}
 
   /**
    * Closes the menu and reports the chosen column.

@@ -5,9 +5,6 @@ export abstract class Dropdown {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly isOpen = signal(false);
 
-  /** Resets the state that only exists while the list is open. */
-  protected abstract handleClosed(): void;
-
   /** Opens the closed list or closes the open one. */
   toggleList(): void {
     if (this.isOpen()) this.closeList();
@@ -23,7 +20,6 @@ export abstract class Dropdown {
   closeList(): void {
     if (!this.isOpen()) return;
     this.isOpen.set(false);
-    this.handleClosed();
   }
 
   /**

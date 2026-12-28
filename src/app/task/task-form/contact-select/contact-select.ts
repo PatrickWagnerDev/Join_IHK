@@ -31,8 +31,10 @@ export class ContactSelect extends Dropdown implements FormValueControl<number[]
     if (this.contactsService.allContacts().length === 0) this.contactsService.loadContacts();
   }
 
-  /** Clears the search text. */
-  protected handleClosed(): void {
+  /** Closes the open list and clears the search text. */
+  override closeList(): void {
+    if (!this.isOpen()) return;
+    super.closeList();
     this.searchText.set('');
   }
 
