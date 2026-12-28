@@ -1,5 +1,5 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { Component, OutputEmitterRef, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
 import { TreeValidationResult, form, submit } from '@angular/forms/signals';
 import { ContactData } from '../../models/contact-data';
 import { Contacts } from '../../services/contacts';

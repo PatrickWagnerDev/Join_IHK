@@ -6,7 +6,6 @@ import { NewTaskData, TASK_STATUSES, TaskStatus } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
 import { Toasts } from '../../services/toasts';
 import { Saver } from '../../shared/saver';
-import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../task-form/task-form';
 
 const PRESET_STATUSES = TASK_STATUSES.filter((status) => status !== 'done');
@@ -31,7 +30,7 @@ export class AddTask {
   private readonly tasksService = inject(Tasks);
   private readonly toastsService = inject(Toasts);
   private readonly router = inject(Router);
-  private readonly saver = new Saver(TASK_ERROR_MESSAGES['saveFailed']);
+  private readonly saver = new Saver();
   readonly isSaving = this.saver.isSaving;
   readonly saveErrorText = this.saver.errorText;
   readonly presetStatus = toSignal(

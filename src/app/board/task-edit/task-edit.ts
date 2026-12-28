@@ -5,7 +5,6 @@ import { NewTaskData, TaskData } from '../../models/task-data';
 import { Attachments } from '../../services/attachments';
 import { Tasks } from '../../services/tasks';
 import { Toasts } from '../../services/toasts';
-import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../../task/task-form/task-form';
 import { Dialog } from '../../shared/dialog';
 import { Saver } from '../../shared/saver';
@@ -23,7 +22,7 @@ export class TaskEdit extends Dialog implements OnInit {
   readonly taskToEdit = input.required<TaskData>();
   readonly dialogClosed = output<void>();
   readonly taskUpdated = output<void>();
-  private readonly saver = new Saver(TASK_ERROR_MESSAGES['saveFailed']);
+  private readonly saver = new Saver();
   readonly isSaving = this.saver.isSaving;
   readonly saveErrorText = this.saver.errorText;
   readonly attachmentStatus = signal<AttachmentStatus>('loading');

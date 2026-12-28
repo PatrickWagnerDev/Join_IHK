@@ -1,14 +1,9 @@
 import { signal } from '@angular/core';
+import { TASK_ERROR_MESSAGES } from './validators/task-validators';
 
 export class Saver {
   readonly isSaving = signal(false);
   readonly errorText = signal('');
-
-  /**
-   * Creates the saving state of a form.
-   * @param failureText - Error text to show if saving fails.
-   */
-  constructor(private readonly failureText: string) {}
 
   /**
    * Runs a save action and keeps the saving state and error text up to date.
@@ -20,7 +15,7 @@ export class Saver {
     this.errorText.set('');
     const IS_SAVED = await saveAction();
     this.isSaving.set(false);
-    if (!IS_SAVED) this.errorText.set(this.failureText);
+    if (!IS_SAVED) this.errorText.set(TASK_ERROR_MESSAGES['saveFailed']);
     return IS_SAVED;
   }
 }

@@ -2,7 +2,6 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { Component, inject, input, output } from '@angular/core';
 import { NewTaskData, TaskStatus } from '../../models/task-data';
 import { Tasks } from '../../services/tasks';
-import { TASK_ERROR_MESSAGES } from '../../shared/validators/task-validators';
 import { TaskForm } from '../../task/task-form/task-form';
 import { Dialog } from '../../shared/dialog';
 import { Saver } from '../../shared/saver';
@@ -18,7 +17,7 @@ export class TaskAdd extends Dialog {
   readonly initialStatus = input.required<TaskStatus>();
   readonly dialogClosed = output<void>();
   readonly taskCreated = output<void>();
-  private readonly saver = new Saver(TASK_ERROR_MESSAGES['saveFailed']);
+  private readonly saver = new Saver();
   readonly isSaving = this.saver.isSaving;
   readonly saveErrorText = this.saver.errorText;
 
