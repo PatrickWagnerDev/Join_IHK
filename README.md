@@ -11,6 +11,7 @@ Join is a Kanban-based task manager built as a group project. Users organize tas
 
 - **Board** – Four columns (To do, In progress, Await feedback, Done) with drag and drop, search and subtask progress.
 - **Tasks** – Create, edit and delete tasks with title, description, due date, priority, category, assigned contacts and subtasks.
+- **Attachments** – Attach JPEG and PNG images to a task by drag and drop or file selection. They are shrunk in the browser, shown as thumbnails with a viewer (zoom, next and previous image) and can be downloaded.
 - **Contacts** – Alphabetically grouped contact list with detail view; add, edit and delete contacts.
 - **Form Validation** – Custom validation without the HTML5 default validation.
 - **Accessibility** – Dialogs keep the focus, close with Escape and return the focus; fields have names and linked error messages.
@@ -29,6 +30,7 @@ Join is a Kanban-based task manager built as a group project. Users organize tas
 - TypeScript
 - SCSS
 - Supabase
+- ViewerJS (image viewer, loaded only when an image is opened)
 - Vitest (unit tests, run with `npm test`)
 
 ## Workflow
@@ -79,6 +81,21 @@ npm start
 
 Open `http://localhost:4200` in your browser.
 
+## Limits
+
+| Field                                   | Limit                                   |
+| --------------------------------------- | --------------------------------------- |
+| Task title                              | 50 characters                           |
+| Task description                        | 300 characters                          |
+| Subtask title                           | 40 characters                           |
+| Contact and account name, email         | 40 characters                           |
+| Contact phone number                    | 20 characters                           |
+| Images per task                         | 5, JPEG or PNG                          |
+| Size of one image                       | 10 MB before it is shrunk               |
+| All images of a task together           | 1 MB after shrinking to 800 px          |
+
+The form fields show a counter, e.g. `12/50`, and an error message when a limit is exceeded.
+
 ## Project Structure
 
 ```text
@@ -93,7 +110,7 @@ src/
 │   ├── privacy-policy/  Privacy Policy
 │   ├── summary/         Summary page
 │   ├── task/            Add Task page and the shared task form
-│   ├── models/          Data types for contacts, tasks, subtasks and users
+│   ├── models/          Data types for contacts, tasks, subtasks, attachments and users
 │   ├── services/        Data access, login and app state (e.g. auth, contacts, tasks)
 │   ├── shared/          Reusable helpers, validators and components
 │   ├── app.routes.ts    Routes; protected pages use the auth guard
@@ -129,6 +146,7 @@ Join uses Supabase (PostgreSQL) as backend.
 | `category`    | `text`             | `technical-task` or `user-story`                                            |
 | `status`      | `text`             | `todo` (default), `in-progress`, `await-feedback` or `done`                 |
 | `position`    | `double precision` | Order inside a column, a task dropped between two others gets their average |
+| `attachments` | `jsonb`            | Attached images as a list of name, type, size and Base64 data, default `[]` |
 | `created_at`  | `timestamptz`      | Creation date, set automatically                                            |
 
 ### Table `subtasks`
