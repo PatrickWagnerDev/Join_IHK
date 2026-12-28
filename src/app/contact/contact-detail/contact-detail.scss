@@ -185,6 +185,8 @@
 
   :host(.has-selection) {
     display: block;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .contact-detail {
