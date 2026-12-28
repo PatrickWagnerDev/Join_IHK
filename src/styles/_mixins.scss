@@ -23,7 +23,7 @@ $transition-duration: 175ms;
 
 @mixin error-text {
   min-height: 1.2rem;
-  color: var(--color-priority-urgent);
+  color: var(--color-error);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-default);
 }
