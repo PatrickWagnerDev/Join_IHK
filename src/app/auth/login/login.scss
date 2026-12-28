@@ -75,7 +75,7 @@
   cursor: pointer;
 }
 
-.secondary-button:hover {
+.secondary-button:hover:not(:disabled) {
   padding: 0 calc(var(--spacing-24) - 1px);
 }
 
@@ -103,9 +103,7 @@
 
 @media (max-width: $global-mobile-breakpoint) {
   .login-page {
-    justify-content: flex-start;
-    padding-top: 7rem;
-    padding-bottom: 5rem;
+    padding-block: 7rem;
   }
 
   .login-card {

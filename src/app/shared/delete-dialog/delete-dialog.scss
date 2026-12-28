@@ -82,7 +82,7 @@
     padding: var(--spacing-16) var(--spacing-12);
   }
 
-  .secondary-button:hover {
+  .secondary-button:hover:not(:disabled) {
     padding: calc(var(--spacing-16) - 1px) calc(var(--spacing-12) - 1px);
   }
 }
